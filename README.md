@@ -1,20 +1,44 @@
 # Agent workflow
 
-Give a fresh coding session enough context to continue a project. The project
-itself carries the instructions, a short checkpoint and the knowledge behind it.
-Skills handle setup and migration. Everyday work uses the files directly.
+**Start a fresh coding session, say “Continue”, and pick up the reasoning
+behind the work.**
 
-## Start with the project
+This workflow grew out of a research project where we kept detailed records
+of every experiment. A new session could find the latest scores and the next
+command, yet still lose sight of the question the experiment was meant to
+answer. We kept having to explain it again.
 
-- **AGENTS.md** sets the working agreement. Claude reads it through CLAUDE.md.
-- **CURRENT.md** connects the active question and reasoning to the next action.
-- **knowledge/** organizes durable decisions by subject. Start with a mission
-  and an index. Add pages as questions emerge.
-- **README.md** explains the project to someone using it.
+A useful handover preserves the decision you were in the middle of making.
+Consider a reading-list app where the next task is “fix offline search”.
+Here's what a fresh session should be able to tell you after reading the project.
 
-On “continue”, check the last tested state and resume. On “handover”, verify
-the checkpoint against the files and running work. Keep both current during
-work so an interruption costs less. See [the design](knowledge/design.md).
+> Search works offline until you restart the app. The saved titles are still
+> on disk, so we suspect the search index only lives in memory. First, add a
+> test that saves three titles, restarts offline and searches for one of them.
+> If it passes, revisit that hypothesis before changing storage.
+
+## How it works
+
+- **[AGENTS.md](templates/AGENTS.md)** tells the agent how to work and when
+  to update the project. Claude reads it through `CLAUDE.md`.
+- **[CURRENT.md](templates/CURRENT.md)** is a short guide to the active
+  question, what changed our thinking and where to start. It links to the
+  few pages needed to resume.
+- **[knowledge/](knowledge/README.md)** gives each subject a home for decisions,
+  evidence, alternatives and open questions. Start with a mission and an index.
+  Add pages as the work grows.
+
+The agent updates these files at meaningful checkpoints, even if you never
+ask for a handover. On **“handover”**, it checks them against the actual work.
+On **“continue”**, it follows the links relevant to the current question.
+The skills help set up or migrate a project. Everyday work uses ordinary
+Markdown, with no session diary or background service to maintain.
+
+**Try the handover yourself.** Open a fresh session and ask what it plans to
+do next, why, and what evidence would change its mind. If you have to supply
+the reasoning again, the checkpoint needs work.
+
+[Read the design decisions](knowledge/design.md) · [See this project's checkpoint](CURRENT.md)
 
 ## Try it locally
 
